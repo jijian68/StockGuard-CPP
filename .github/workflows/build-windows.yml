@@ -1,0 +1,21 @@
+name: Build StockGuard C++ for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure and build x64
+        run: cmake -S . -B build -A x64
+      - name: Compile Release
+        run: cmake --build build --config Release
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: StockGuard-Cpp-Windows-x64
+          path: build/Release/StockGuard.exe
+          if-no-files-found: error
